@@ -46,7 +46,7 @@ vim.keymap.set("n", "<leader>fh", builtin.help_tags, {});
 vim.keymap.set("n", "<leader>sw", builtin.grep_string, {});
 
 -- Neoformat
-vim.keymap.set("n", "<leader>l", "<cmd>Neoformat<CR>", {});
+vim.keymap.set("n", "<leader>l", "<cmd>Neoformat<CR>", { noremap = true, silent = true });
 
 -- Diagnostics
 vim.keymap.set("n", "<leader>e", vim.diagnostic.open_float);
@@ -73,3 +73,20 @@ lspconfig.ts_ls.setup({ on_attach = on_attach })
 lspconfig.svelte.setup({ on_attach = on_attach })
 lspconfig.html.setup({ on_attach = on_attach })
 lspconfig.cssls.setup({ on_attach = on_attach })
+
+-- Neoformat
+
+vim.g.neoformat_enabled_javascript = { "prettier" }
+vim.g.neoformat_enabled_typescript = { "prettier" }
+vim.g.neoformat_enabled_typescriptreact = { "prettier" }
+vim.g.neoformat_enabled_javascriptreact = { "prettier" }
+vim.g.neoformat_enabled_html = { "prettier" }
+vim.g.neoformat_enabled_css = { "prettier" }
+vim.g.neoformat_enabled_json = { "prettier" }
+vim.g.neoformat_enabled_lua = { "prettier" }
+
+vim.g.neoformat_prettier = {
+    exe = "prettier",
+    args = { "--use-tabs", "false", "--tab-width", "4" },
+    stdin = 1
+}
