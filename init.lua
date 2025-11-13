@@ -30,7 +30,7 @@ vim.opt.background = 'dark'
 
 vim.cmd [[ colorscheme nordbones ]]
 
--- vim.cmd [[hi @function.builtin.lua guifg=yellow]] -- pretty cool
+vim.cmd [[hi @function.builtin.lua guifg=yellow]] -- pretty cool
 
 
 -- Some remaps
@@ -58,21 +58,6 @@ vim.api.nvim_create_autocmd('TextYankPost', {
         vim.highlight.on_yank()
     end,
 });
-
-local lspconfig = require('lspconfig')
-
-local on_attach = function(_, bufnr)
-    local opts = { noremap = true, silent = true, buffer = bufnr }
-    local keymap = vim.keymap.set
-
-    keymap("n", "gd", vim.lsp.buf.definition, opts)
-    keymap("n", "gr", vim.lsp.buf.definition, opts)
-end
-
-lspconfig.ts_ls.setup({ on_attach = on_attach })
-lspconfig.svelte.setup({ on_attach = on_attach })
-lspconfig.html.setup({ on_attach = on_attach })
-lspconfig.cssls.setup({ on_attach = on_attach })
 
 -- Neoformat
 
