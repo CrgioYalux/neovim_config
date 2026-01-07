@@ -32,12 +32,12 @@ return {
                 keymap("n", "gr", vim.lsp.buf.references, o)
                 keymap("n", "K", vim.lsp.buf.hover, o)
 
-                vim.api.nvim_create_autocmd("BufWritePre", {
-                    buffer = bufnr,
-                    callback = function()
-                        vim.cmd("silent! Neoformat");
-                    end,
-                })
+                -- vim.api.nvim_create_autocmd("BufWritePre", {
+                --     buffer = bufnr,
+                --     callback = function()
+                --         vim.cmd("silent! Neoformat");
+                --     end,
+                -- })
             end
 
             vim.lsp.config['ts_ls'] = {

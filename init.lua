@@ -16,7 +16,9 @@ vim.opt.smartcase = true
 vim.opt.number = true
 vim.opt.signcolumn = 'yes'
 vim.opt.breakindent = true
+vim.opt.showbreak = '↪\\'
 vim.opt.relativenumber = true
+vim.opt.wrap = true
 vim.opt.linebreak = true
 vim.opt.breakat = ' '
 vim.opt.clipboard = 'unnamedplus'
@@ -36,6 +38,13 @@ vim.cmd [[hi @function.builtin.lua guifg=yellow]] -- pretty cool
 -- Some remaps
 vim.keymap.set("n", "<space><space>x", "<cmd>source %<CR>");
 vim.keymap.set("n", "-", "<cmd>Oil<CR>");
+vim.keymap.set("n", "j", function()
+    return vim.v.count == 0 and "gj" or "j"
+end, { expr = true })
+
+vim.keymap.set("n", "k", function()
+    return vim.v.count == 0 and "gk" or "k"
+end, { expr = true })
 
 -- Telescope
 local builtin = require('telescope.builtin');
@@ -51,6 +60,7 @@ vim.keymap.set("n", "<leader>l", "<cmd>Neoformat<CR>", { noremap = true, silent 
 -- Diagnostics
 vim.keymap.set("n", "<leader>e", vim.diagnostic.open_float);
 
+-- Yanking
 vim.api.nvim_create_autocmd('TextYankPost', {
     desc = 'Highlight when yanking (copying) text',
     group = vim.api.nvim_create_augroup('kickstart-highlight-yank', { clear = true }),
@@ -69,6 +79,7 @@ vim.g.neoformat_enabled_html = { "prettier" }
 vim.g.neoformat_enabled_css = { "prettier" }
 vim.g.neoformat_enabled_json = { "prettier" }
 vim.g.neoformat_enabled_lua = { "prettier" }
+vim.g.neoformat_enabled_markdown = { "prettier" }
 
 vim.g.neoformat_prettier = {
     exe = "prettier",
